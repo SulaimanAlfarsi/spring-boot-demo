@@ -163,3 +163,17 @@ For the mixed example, the URL should become:
 ```text
 http://localhost:8080/api/types/mix?name=Ali&age=25&active=true&role=ADMIN
 ```
+
+## Source Files
+
+Main controller:
+
+```text
+src/main/java/com/example/demo/ApiTypeController.java
+```
+
+Controller tests:
+
+```text
+src/test/java/com/example/demo/ApiTypeControllerTest.java
+```
