@@ -28,6 +28,10 @@ public class ApiTypeController {
 	public Map<String, Object> longParam(@RequestParam Long id) {
 		return Map.of("type", "Long", "value", id);
 	}
+	@GetMapping("/double")
+	public Map<String, Object> doubleParam(@RequestParam Double price) {
+		return Map.of("type", "Double", "value", price);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
