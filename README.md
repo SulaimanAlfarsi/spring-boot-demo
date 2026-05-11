@@ -74,3 +74,16 @@ http://localhost:8080/api/types/date?date=2026-05-11
 ```
 
 The date format must be `yyyy-MM-dd`.
+
+### Enum
+
+```text
+http://localhost:8080/api/types/enum?role=ADMIN
+```
+
+Allowed values:
+
+```text
+USER
+ADMIN
+```
