@@ -48,3 +48,15 @@ http://localhost:8080/api/types/string?name=Ali
 ```text
 http://localhost:8080/api/types/integer?age=25
 ```
+
+### Long
+
+```text
+http://localhost:8080/api/types/long?id=10000000000
+```
+
+### Double
+
+```text
+http://localhost:8080/api/types/double?price=19.99
+```
