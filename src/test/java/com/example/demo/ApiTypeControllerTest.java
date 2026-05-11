@@ -52,5 +52,11 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value("2026-05-11"));
 	}
+	@Test
+	void convertsEnumRequestParam() throws Exception {
+		mockMvc.perform(get("/api/types/enum").param("role", "ADMIN"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value").value("ADMIN"));
+	}
 
 }
