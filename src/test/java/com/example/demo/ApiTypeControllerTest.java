@@ -46,5 +46,11 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(true));
 	}
+	@Test
+	void convertsDateRequestParam() throws Exception {
+		mockMvc.perform(get("/api/types/date").param("date", "2026-05-11"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value").value("2026-05-11"));
+	}
 
 }
