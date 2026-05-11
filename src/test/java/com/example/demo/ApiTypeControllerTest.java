@@ -16,5 +16,11 @@ import org.springframework.test.web.servlet.MockMvc;
 class ApiTypeControllerTest {
 
 	@Autowired
-	private MockMvc mockMvc;
+	private MockMvc mockMvc;	@Test
+	void convertsStringRequestParam() throws Exception {
+		mockMvc.perform(get("/api/types/string").param("name", "Ali"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value").value("Ali"));
+	}
+
 }
