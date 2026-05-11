@@ -16,6 +16,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/types")
 public class ApiTypeController {
 
+	@GetMapping("/string")
+	public Map<String, String> stringParam(@RequestParam String name) {
+		return Map.of("type", "String", "value", name);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
