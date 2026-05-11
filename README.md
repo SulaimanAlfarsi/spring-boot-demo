@@ -60,3 +60,17 @@ http://localhost:8080/api/types/long?id=10000000000
 ```text
 http://localhost:8080/api/types/double?price=19.99
 ```
+
+### Boolean
+
+```text
+http://localhost:8080/api/types/boolean?active=true
+```
+
+### Date
+
+```text
+http://localhost:8080/api/types/date?date=2026-05-11
+```
+
+The date format must be `yyyy-MM-dd`.
