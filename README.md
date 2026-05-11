@@ -99,3 +99,17 @@ You can also send repeated query parameters:
 ```text
 http://localhost:8080/api/types/list?tags=java&tags=spring&tags=api
 ```
+
+### Optional
+
+With value:
+
+```text
+http://localhost:8080/api/types/optional?nickname=Coder
+```
+
+Without value:
+
+```text
+http://localhost:8080/api/types/optional
+```
