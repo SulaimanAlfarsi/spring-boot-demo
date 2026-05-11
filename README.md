@@ -14,3 +14,15 @@ The API runs at:
 ```text
 http://localhost:8080
 ```
+
+If port `8080` is already used, run on another port:
+
+```powershell
+.\mvnw.cmd spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
+```
+
+Then use:
+
+```text
+http://localhost:8081
+```
