@@ -36,6 +36,11 @@ public class ApiTypeController {
 	public Map<String, Object> booleanParam(@RequestParam Boolean active) {
 		return Map.of("type", "Boolean", "value", active);
 	}
+	@GetMapping("/date")
+	public Map<String, Object> dateParam(
+			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+		return Map.of("type", "LocalDate", "value", date);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
