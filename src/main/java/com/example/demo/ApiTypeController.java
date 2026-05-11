@@ -24,6 +24,10 @@ public class ApiTypeController {
 	public Map<String, Object> integerParam(@RequestParam Integer age) {
 		return Map.of("type", "Integer", "value", age);
 	}
+	@GetMapping("/long")
+	public Map<String, Object> longParam(@RequestParam Long id) {
+		return Map.of("type", "Long", "value", id);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
