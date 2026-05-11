@@ -82,5 +82,18 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(123));
 	}
+	@Test
+	void convertsMixedRequestParams() throws Exception {
+		mockMvc.perform(get("/api/types/mix")
+						.param("name", "Ali")
+						.param("age", "25")
+						.param("active", "true")
+						.param("role", "ADMIN"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.name").value("Ali"))
+				.andExpect(jsonPath("$.age").value(25))
+				.andExpect(jsonPath("$.active").value(true))
+				.andExpect(jsonPath("$.role").value("ADMIN"));
+	}
 
 }
