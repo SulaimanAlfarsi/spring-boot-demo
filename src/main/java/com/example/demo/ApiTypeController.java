@@ -20,6 +20,10 @@ public class ApiTypeController {
 	public Map<String, String> stringParam(@RequestParam String name) {
 		return Map.of("type", "String", "value", name);
 	}
+	@GetMapping("/integer")
+	public Map<String, Object> integerParam(@RequestParam Integer age) {
+		return Map.of("type", "Integer", "value", age);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
