@@ -26,3 +26,9 @@ Then use:
 ```text
 http://localhost:8081
 ```
+
+## Run Tests
+
+```powershell
+.\mvnw.cmd test
+```
