@@ -76,5 +76,11 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(10));
 	}
+	@Test
+	void convertsPathVariable() throws Exception {
+		mockMvc.perform(get("/api/types/path/123"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value").value(123));
+	}
 
 }
