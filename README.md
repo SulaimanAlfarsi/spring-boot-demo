@@ -141,3 +141,25 @@ This uses `@PathVariable`, not `@RequestParam`.
 ```text
 http://localhost:8080/api/types/mix?name=Ali&age=25&active=true&role=ADMIN
 ```
+
+## Postman Setup
+
+1. Create a new request.
+2. Select `GET`.
+3. Paste one of the URLs above.
+4. Click `Send`.
+
+You can also use the **Params** tab in Postman:
+
+| Key | Value |
+| --- | --- |
+| name | Ali |
+| age | 25 |
+| active | true |
+| role | ADMIN |
+
+For the mixed example, the URL should become:
+
+```text
+http://localhost:8080/api/types/mix?name=Ali&age=25&active=true&role=ADMIN
+```
