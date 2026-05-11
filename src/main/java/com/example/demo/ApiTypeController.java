@@ -49,6 +49,10 @@ public class ApiTypeController {
 	public Map<String, Object> listParam(@RequestParam List<String> tags) {
 		return Map.of("type", "List<String>", "value", tags);
 	}
+	@GetMapping("/optional")
+	public Map<String, Object> optionalParam(@RequestParam Optional<String> nickname) {
+		return Map.of("type", "Optional<String>", "value", nickname.orElse("not provided"));
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
