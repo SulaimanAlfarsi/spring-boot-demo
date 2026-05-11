@@ -28,5 +28,11 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(25));
 	}
+	@Test
+	void convertsLongRequestParam() throws Exception {
+		mockMvc.perform(get("/api/types/long").param("id", "10000000000"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value").value(10000000000L));
+	}
 
 }
