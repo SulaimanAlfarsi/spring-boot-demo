@@ -57,6 +57,10 @@ public class ApiTypeController {
 	public Map<String, Object> defaultParam(@RequestParam(defaultValue = "10") Integer limit) {
 		return Map.of("type", "Integer with defaultValue", "value", limit);
 	}
+	@GetMapping("/path/{id}")
+	public Map<String, Object> pathVariable(@PathVariable Integer id) {
+		return Map.of("type", "PathVariable Integer", "value", id);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
