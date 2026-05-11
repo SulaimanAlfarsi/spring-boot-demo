@@ -40,5 +40,11 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(19.99));
 	}
+	@Test
+	void convertsBooleanRequestParam() throws Exception {
+		mockMvc.perform(get("/api/types/boolean").param("active", "true"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value").value(true));
+	}
 
 }
