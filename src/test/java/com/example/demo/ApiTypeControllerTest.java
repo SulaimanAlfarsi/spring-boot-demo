@@ -34,5 +34,11 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(10000000000L));
 	}
+	@Test
+	void convertsDoubleRequestParam() throws Exception {
+		mockMvc.perform(get("/api/types/double").param("price", "19.99"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value").value(19.99));
+	}
 
 }
