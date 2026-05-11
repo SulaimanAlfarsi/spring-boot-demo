@@ -177,3 +177,11 @@ Controller tests:
 ```text
 src/test/java/com/example/demo/ApiTypeControllerTest.java
 ```
+
+## Common Mistakes
+
+- Use `GET` for these demo endpoints.
+- Use query parameters after `?`, for example `?name=Ali`.
+- Separate multiple query parameters with `&`.
+- Enum values must match `USER` or `ADMIN`.
+- Dates must use `yyyy-MM-dd` format.
