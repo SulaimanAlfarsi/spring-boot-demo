@@ -41,6 +41,10 @@ public class ApiTypeController {
 			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
 		return Map.of("type", "LocalDate", "value", date);
 	}
+	@GetMapping("/enum")
+	public Map<String, Object> enumParam(@RequestParam UserRole role) {
+		return Map.of("type", "Enum", "value", role);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
