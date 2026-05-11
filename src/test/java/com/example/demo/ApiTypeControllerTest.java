@@ -22,5 +22,11 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value("Ali"));
 	}
+	@Test
+	void convertsIntegerRequestParam() throws Exception {
+		mockMvc.perform(get("/api/types/integer").param("age", "25"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value").value(25));
+	}
 
 }
