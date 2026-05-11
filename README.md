@@ -87,3 +87,15 @@ Allowed values:
 USER
 ADMIN
 ```
+
+### List
+
+```text
+http://localhost:8080/api/types/list?tags=java,spring,api
+```
+
+You can also send repeated query parameters:
+
+```text
+http://localhost:8080/api/types/list?tags=java&tags=spring&tags=api
+```
