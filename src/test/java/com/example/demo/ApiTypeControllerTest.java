@@ -70,5 +70,11 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value("not provided"));
 	}
+	@Test
+	void handlesDefaultRequestParam() throws Exception {
+		mockMvc.perform(get("/api/types/default"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value").value(10));
+	}
 
 }
