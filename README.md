@@ -113,3 +113,17 @@ Without value:
 ```text
 http://localhost:8080/api/types/optional
 ```
+
+### Default Value
+
+With value:
+
+```text
+http://localhost:8080/api/types/default?limit=50
+```
+
+Without value, Spring uses the default value `10`:
+
+```text
+http://localhost:8080/api/types/default
+```
