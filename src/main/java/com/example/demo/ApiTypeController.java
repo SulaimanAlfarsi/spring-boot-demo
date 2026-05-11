@@ -45,6 +45,10 @@ public class ApiTypeController {
 	public Map<String, Object> enumParam(@RequestParam UserRole role) {
 		return Map.of("type", "Enum", "value", role);
 	}
+	@GetMapping("/list")
+	public Map<String, Object> listParam(@RequestParam List<String> tags) {
+		return Map.of("type", "List<String>", "value", tags);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
