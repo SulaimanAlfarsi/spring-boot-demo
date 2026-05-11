@@ -32,3 +32,19 @@ http://localhost:8081
 ```powershell
 .\mvnw.cmd test
 ```
+
+## Try In Browser Or Postman
+
+Use method `GET` for all examples.
+
+### String
+
+```text
+http://localhost:8080/api/types/string?name=Ali
+```
+
+### Integer
+
+```text
+http://localhost:8080/api/types/integer?age=25
+```
