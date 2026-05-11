@@ -32,6 +32,10 @@ public class ApiTypeController {
 	public Map<String, Object> doubleParam(@RequestParam Double price) {
 		return Map.of("type", "Double", "value", price);
 	}
+	@GetMapping("/boolean")
+	public Map<String, Object> booleanParam(@RequestParam Boolean active) {
+		return Map.of("type", "Boolean", "value", active);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
