@@ -127,3 +127,17 @@ Without value, Spring uses the default value `10`:
 ```text
 http://localhost:8080/api/types/default
 ```
+
+### Path Variable
+
+```text
+http://localhost:8080/api/types/path/123
+```
+
+This uses `@PathVariable`, not `@RequestParam`.
+
+### Mixed Parameters
+
+```text
+http://localhost:8080/api/types/mix?name=Ali&age=25&active=true&role=ADMIN
+```
