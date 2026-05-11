@@ -64,5 +64,11 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value", contains("java", "spring", "api")));
 	}
+	@Test
+	void handlesOptionalRequestParam() throws Exception {
+		mockMvc.perform(get("/api/types/optional"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value").value("not provided"));
+	}
 
 }
