@@ -61,6 +61,18 @@ public class ApiTypeController {
 	public Map<String, Object> pathVariable(@PathVariable Integer id) {
 		return Map.of("type", "PathVariable Integer", "value", id);
 	}
+	@GetMapping("/mix")
+	public Map<String, Object> mixedParams(
+			@RequestParam String name,
+			@RequestParam Integer age,
+			@RequestParam Boolean active,
+			@RequestParam(defaultValue = "USER") UserRole role) {
+		return Map.of(
+				"name", name,
+				"age", age,
+				"active", active,
+				"role", role);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
