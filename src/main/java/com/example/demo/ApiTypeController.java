@@ -53,6 +53,10 @@ public class ApiTypeController {
 	public Map<String, Object> optionalParam(@RequestParam Optional<String> nickname) {
 		return Map.of("type", "Optional<String>", "value", nickname.orElse("not provided"));
 	}
+	@GetMapping("/default")
+	public Map<String, Object> defaultParam(@RequestParam(defaultValue = "10") Integer limit) {
+		return Map.of("type", "Integer with defaultValue", "value", limit);
+	}
 	public enum UserRole {
 		USER,
 		ADMIN
