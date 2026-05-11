@@ -185,3 +185,12 @@ src/test/java/com/example/demo/ApiTypeControllerTest.java
 - Separate multiple query parameters with `&`.
 - Enum values must match `USER` or `ADMIN`.
 - Dates must use `yyyy-MM-dd` format.
+
+## Example Response
+
+```json
+{
+  "type": "String",
+  "value": "Ali"
+}
+```

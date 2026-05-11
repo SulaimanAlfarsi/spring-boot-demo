@@ -16,72 +16,85 @@ import org.springframework.test.web.servlet.MockMvc;
 class ApiTypeControllerTest {
 
 	@Autowired
-	private MockMvc mockMvc;	@Test
+	private MockMvc mockMvc;
+
+	@Test
 	void convertsStringRequestParam() throws Exception {
 		mockMvc.perform(get("/api/types/string").param("name", "Ali"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value("Ali"));
 	}
+
 	@Test
 	void convertsIntegerRequestParam() throws Exception {
 		mockMvc.perform(get("/api/types/integer").param("age", "25"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(25));
 	}
+
 	@Test
 	void convertsLongRequestParam() throws Exception {
 		mockMvc.perform(get("/api/types/long").param("id", "10000000000"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(10000000000L));
 	}
+
 	@Test
 	void convertsDoubleRequestParam() throws Exception {
 		mockMvc.perform(get("/api/types/double").param("price", "19.99"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(19.99));
 	}
+
 	@Test
 	void convertsBooleanRequestParam() throws Exception {
 		mockMvc.perform(get("/api/types/boolean").param("active", "true"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(true));
 	}
+
 	@Test
 	void convertsDateRequestParam() throws Exception {
 		mockMvc.perform(get("/api/types/date").param("date", "2026-05-11"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value("2026-05-11"));
 	}
+
 	@Test
 	void convertsEnumRequestParam() throws Exception {
 		mockMvc.perform(get("/api/types/enum").param("role", "ADMIN"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value("ADMIN"));
 	}
+
 	@Test
 	void convertsListRequestParam() throws Exception {
 		mockMvc.perform(get("/api/types/list").param("tags", "java,spring,api"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value", contains("java", "spring", "api")));
 	}
+
 	@Test
 	void handlesOptionalRequestParam() throws Exception {
 		mockMvc.perform(get("/api/types/optional"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value("not provided"));
 	}
+
 	@Test
 	void handlesDefaultRequestParam() throws Exception {
 		mockMvc.perform(get("/api/types/default"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(10));
 	}
+
 	@Test
 	void convertsPathVariable() throws Exception {
 		mockMvc.perform(get("/api/types/path/123"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value(123));
 	}
+
 	@Test
 	void convertsMixedRequestParams() throws Exception {
 		mockMvc.perform(get("/api/types/mix")
