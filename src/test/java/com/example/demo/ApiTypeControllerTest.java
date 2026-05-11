@@ -58,5 +58,11 @@ class ApiTypeControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.value").value("ADMIN"));
 	}
+	@Test
+	void convertsListRequestParam() throws Exception {
+		mockMvc.perform(get("/api/types/list").param("tags", "java,spring,api"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.value", contains("java", "spring", "api")));
+	}
 
 }
